@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Warm off-white canvas, teal accent — calm “2025 product” baseline */
+  --background: oklch(0.985 0.004 85);
+  --foreground: oklch(0.21 0.02 260);
+  --card: oklch(1 0.002 85);
+  --card-foreground: oklch(0.21 0.02 260);
+  --popover: oklch(1 0.002 85);
+  --popover-foreground: oklch(0.21 0.02 260);
+  --primary: oklch(0.45 0.12 175);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --secondary: oklch(0.96 0.006 85);
+  --secondary-foreground: oklch(0.28 0.02 260);
+  --muted: oklch(0.955 0.006 85);
+  --muted-foreground: oklch(0.48 0.02 260);
+  --accent: oklch(0.94 0.03 175);
+  --accent-foreground: oklch(0.32 0.08 175);
+  --destructive: oklch(0.55 0.2 25);
+  --border: oklch(0.91 0.008 85);
+  --input: oklch(0.91 0.008 85);
+  --ring: oklch(0.45 0.12 175);
+  --chart-1: oklch(0.52 0.14 175);
+  --chart-2: oklch(0.58 0.12 230);
+  --chart-3: oklch(0.72 0.14 85);
+  --chart-4: oklch(0.6 0.16 25);
+  --chart-5: oklch(0.48 0.04 260);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.98 0.004 85);
+  --sidebar-foreground: oklch(0.21 0.02 260);
+  --sidebar-primary: oklch(0.45 0.12 175);
+  --sidebar-primary-foreground: oklch(0.99 0.005 85);
+  --sidebar-accent: oklch(0.94 0.03 175);
+  --sidebar-accent-foreground: oklch(0.32 0.08 175);
+  --sidebar-border: oklch(0.91 0.008 85);
+  --sidebar-ring: oklch(0.45 0.12 175);
+}
+
+/* Professional dark: near-black slate, high clarity, glass-friendly surfaces */
+.dark {
+  --background: oklch(0.105 0.014 265);
+  --foreground: oklch(0.93 0.006 85);
+  --card: oklch(0.16 0.022 265);
+  --card-foreground: oklch(0.93 0.006 85);
+  --popover: oklch(0.17 0.024 265);
+  --popover-foreground: oklch(0.93 0.006 85);
+  --primary: oklch(0.74 0.12 175);
+  --primary-foreground: oklch(0.12 0.02 265);
+  --secondary: oklch(0.2 0.022 265);
+  --secondary-foreground: oklch(0.92 0.006 85);
+  --muted: oklch(0.2 0.02 265);
+  --muted-foreground: oklch(0.58 0.018 265);
+  --accent: oklch(0.24 0.04 175);
+  --accent-foreground: oklch(0.78 0.1 175);
+  --destructive: oklch(0.63 0.17 22);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.74 0.12 175);
+  --chart-1: oklch(0.72 0.13 175);
+  --chart-2: oklch(0.66 0.11 230);
+  --chart-3: oklch(0.76 0.11 85);
+  --chart-4: oklch(0.68 0.14 25);
+  --chart-5: oklch(0.55 0.04 265);
+  --sidebar: oklch(0.12 0.018 265);
+  --sidebar-foreground: oklch(0.93 0.006 85);
+  --sidebar-primary: oklch(0.74 0.12 175);
+  --sidebar-primary-foreground: oklch(0.12 0.02 265);
+  --sidebar-accent: oklch(0.22 0.035 175);
+  --sidebar-accent-foreground: oklch(0.82 0.09 175);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.74 0.12 175);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Ledger: minimal atmosphere — one soft wash, no busy grid */
+@layer utilities {
+  .ledger-canvas {
+    @apply relative isolate min-h-full bg-background;
+  }
+
+  .ledger-atmosphere {
+    background-color: var(--background);
+    background-image: radial-gradient(
+      120% 70% at 50% -15%,
+      oklch(0.55 0.08 175 / 0.09),
+      transparent 55%
+    );
+  }
+
+  .dark .ledger-atmosphere {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(
+        ellipse 90% 55% at 50% -25%,
+        oklch(0.38 0.12 175 / 0.22),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse 55% 40% at 100% 40%,
+        oklch(0.32 0.08 265 / 0.14),
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse 50% 45% at 0% 85%,
+        oklch(0.35 0.06 220 / 0.1),
+        transparent 50%
+      );
+  }
+
+  .ledger-panel {
+    @apply rounded-2xl border border-border/80 bg-card text-card-foreground shadow-[0_1px_3px_-1px_rgba(0,0,0,0.06),0_2px_12px_-4px_rgba(0,0,0,0.05)];
+  }
+
+  /* Glassmorphism: frosted panels on dark */
+  .dark .ledger-panel {
+    border-color: oklch(1 0 0 / 0.1);
+    background: linear-gradient(
+      145deg,
+      oklch(0.22 0.03 265 / 0.52) 0%,
+      oklch(0.15 0.022 265 / 0.38) 100%
+    );
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 0.06) inset,
+      0 16px 48px -20px oklch(0 0 0 / 0.75);
+  }
+
+  /* Sidebar rail — deeper glass strip */
+  .dark .ledger-glass-rail {
+    background: linear-gradient(
+      180deg,
+      oklch(0.14 0.02 265 / 0.62) 0%,
+      oklch(0.11 0.018 265 / 0.45) 100%
+    );
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    border-right-color: oklch(1 0 0 / 0.09);
+    box-shadow: 4px 0 24px -12px oklch(0 0 0 / 0.45);
+  }
+
+  /* Sticky top bar — light frosted / dark glass (single class, no utility fights) */
+  .ledger-shell-header {
+    @apply sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md supports-[backdrop-filter]:bg-background/75;
+  }
+
+  .dark .ledger-shell-header {
+    background: oklch(0.11 0.014 265 / 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom-color: oklch(1 0 0 / 0.09);
+    box-shadow: 0 1px 0 oklch(1 0 0 / 0.04) inset;
+  }
+
+  /* Mobile section chips */
+  .dark .ledger-glass-chip {
+    border: 1px solid oklch(1 0 0 / 0.1);
+    background: oklch(1 0 0 / 0.06);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+
+  .ledger-stat-value {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+
+  .ledger-input {
+    @apply h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)] outline-none transition-[box-shadow,border-color] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25;
+  }
+
+  .dark .ledger-input {
+    @apply shadow-none;
+    background: oklch(1 0 0 / 0.055);
+    border-color: oklch(1 0 0 / 0.11);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    box-shadow: 0 0 0 1px oklch(1 0 0 / 0.04) inset;
+  }
+
+  .dark .ledger-table-head {
+    background: oklch(1 0 0 / 0.06);
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+}
